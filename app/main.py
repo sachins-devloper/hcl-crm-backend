@@ -13,9 +13,18 @@ app = FastAPI(
     version="1.0.0",
 )
 
+# FRONTEND_ORIGIN accepts a comma-separated list, so a deployed frontend and the
+# local dev server can be allowed at once.
+_allowed_origins = [o.strip().rstrip("/") for o in settings.frontend_origin.split(",") if o.strip()]
+for _dev in ("http://localhost:5173", "http://127.0.0.1:5173"):
+    if _dev not in _allowed_origins:
+        _allowed_origins.append(_dev)
+
 app.add_middleware(
     CORSMiddleware,
-    allow_origins=[settings.frontend_origin, "http://localhost:5173", "http://127.0.0.1:5173"],
+    allow_origins=_allowed_origins,
+    # Vercel gives every preview deployment its own subdomain.
+    allow_origin_regex=settings.frontend_origin_regex or None,
     allow_credentials=True,
     allow_methods=["*"],
     allow_headers=["*"],

@@ -20,8 +20,11 @@ class Settings(BaseSettings):
     # Database
     database_url: str = "sqlite:///./crm.db"
 
-    # CORS
+    # CORS. frontend_origin accepts a comma-separated list of exact origins.
+    # frontend_origin_regex additionally allows origins by pattern — useful for
+    # Vercel preview deployments, e.g. https://.*\.vercel\.app
     frontend_origin: str = "http://localhost:5173"
+    frontend_origin_regex: str = ""
 
 
 settings = Settings()
